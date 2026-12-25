@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money in &amp; out: design mockup</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--bg:#f7f8f8;--panel:#fff;--panel-soft:#f1f5f2;--line:#dfe5e1;--line-strong:#c9d4cd;--text:#17201b;--muted:#5b675f;
+--green:#315f45;--green-soft:#e5f0e9;--orange-soft:#f8eadf;--amber-soft:#fcf3dc;--blue-soft:#e5edf7;
+--ess:#6fae88;--non:#b5623a;--rev:#e0a81e;--in:#17402c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1480px;margin:0 auto;padding:22px 24px 40px}
+h1,h2,h3,p{margin:0}
+.badge{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--text);color:#fff;font-size:12px;font-weight:800}
+h1{margin:10px 0 6px;font-size:25px;line-height:1.25;letter-spacing:-.02em;max-width:34em;text-wrap:balance}
+.lead{color:var(--muted);max-width:78ch}.lead strong{color:var(--text)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.filters{margin:16px 0;padding:12px 16px;background:#fbfcfb}
+.filters>p{margin-bottom:9px;color:var(--muted);font-size:12px}
+.frow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end}
+.chip{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:12px;font-weight:800}
+.chip.on{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.field{color:var(--muted);font-size:11px;font-weight:800}
+.field span{display:block;margin-top:2px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-right:8px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.option{display:flex;flex-direction:column;gap:10px;min-width:0}
+.option>h2{font-size:17px;line-height:1.35}
+.card{min-width:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.head h3{font-size:16px;line-height:1.3}.head p{color:var(--muted);font-size:13px}
+.segment{display:grid;grid-template-columns:repeat(3,auto);gap:4px;padding:4px;border-radius:8px;background:var(--panel-soft);align-self:center}
+.segment button{min-height:32px;padding:0 11px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.segment button[aria-pressed=true]{background:#fff;color:var(--green);box-shadow:0 2px 8px rgb(23 32 27/12%)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.body{padding:14px 16px 12px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;min-height:70px;align-content:flex-start}
+.pill{display:inline-flex;gap:6px;align-items:center;min-height:31px;padding:3px 11px;border-radius:999px;background:var(--panel-soft);color:#445048;font-size:12px;font-weight:700}
+.pill strong{color:var(--text)}
+.pill.in{background:var(--green-soft)}.pill.out{background:var(--orange-soft)}.pill.left{background:var(--blue-soft)}
+.pill.rev{background:var(--amber-soft)}.pill.apart{background:#fff;border:1.5px dashed #a87900;border-radius:9px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;min-height:22px;margin:10px 0 4px;color:#445048;font-size:12px;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend svg{flex:none}
+.plot{position:relative;height:290px}
+.plot svg{display:block;width:100%;height:100%;overflow:visible}
+.plot text{fill:var(--muted);font-size:11px;font-family:inherit}
+.m{outline:none;cursor:default}.m .hit{fill:transparent}
+.m.on .hit{fill:rgb(23 32 27/6%)}
+.m:focus-visible .hit{stroke:var(--green);stroke-width:2}
+.tip{position:absolute;z-index:3;top:0;left:0;width:228px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;box-shadow:0 10px 28px rgb(23 32 27/18%);font-size:12px;pointer-events:none}
+.tip[hidden]{display:none}
+.tip b{display:block;margin-bottom:4px;font-size:13px}
+.tip div{display:flex;justify-content:space-between;gap:8px}
+.tip div span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip .t{margin-top:3px;padding-top:3px;border-top:1px solid var(--line);font-weight:800}
+.tip .x{margin-top:5px;padding-top:4px;border-top:1.5px dashed #a87900}
+.hint{color:var(--muted);font-size:12px;margin-top:4px}
+details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--green);font-weight:800;font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;margin-top:6px;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}thead th{color:var(--muted);white-space:normal;vertical-align:bottom}tfoot td{font-weight:800}
+.effect{padding:12px 16px}.effect p+p{margin-top:5px}
+.notes{margin-top:18px;color:var(--muted);font-size:13px;max-width:90ch}
+@media(max-width:1000px){.options{grid-template-columns:minmax(0,1fr);gap:28px}.pills{min-height:0}}
+@media(max-width:560px){main{padding:16px 12px 30px}h1{font-size:21px}.segment{width:100%;grid-template-columns:repeat(3,1fr)}.segment button{min-height:40px;padding:0 4px}
+.body,.head,.effect{padding-left:12px;padding-right:12px}.plot{height:260px}.field{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="p-ess" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#6fae88"/></pattern>
+<pattern id="p-non" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#b5623a"/><rect width="1.6" height="6" fill="#d08a66"/></pattern>
+<pattern id="p-rev" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#e0a81e"/><rect width="1.6" height="4" fill="#8f6500"/></pattern>
+</defs></svg>
+<main>
+<header>
+<span class="badge">Design mockup · made-up data</span>
+<h1>Should uncategorised spending be included in Money out, shown as the Needs review segment?</h1>
+<p class="lead"><strong>Today the app already includes it.</strong> Money out is A$64,713 for these 12 months, and A$3,072 of that is uncategorised spending that needs review. Both options below use the same transactions and the same axis.</p>
+</header>
+<section class="panel filters" aria-label="Filters, shown for layout only">
+<p><strong>Filters are not wired up in this mockup.</strong> They stay as they are today, inside the card. Only the chart modes work here.</p>
+<div class="frow">
+<div class="presets"><span class="chip">YTD</span><span class="chip">FY 2026-27</span><span class="chip">Last 6 months</span><span class="chip on">Last 12 months ✓</span></div>
+<div class="field">Financial year<span>FY 2026-27 ▾</span></div><div class="field">From<span>January 2026</span></div><div class="field">To<span>December 2026</span></div>
+<div class="field">Group<span>All groups ▾</span></div><div class="field">Category<span>All categories ▾</span></div><div class="field">Sub-category<span>All sub-categories ▾</span></div>
+</div></section>
+<div class="options">
+<section class="option" id="yes" aria-labelledby="hy"><h2 id="hy">Option Yes: include it in Money out</h2>
+<div class="panel card"></div>
+<div class="panel effect"><p><strong>What changes from today:</strong> only the design. Money out stays A$64,713, and the chart now shows how much of it needs review.</p>
+<p><strong>“No calculation changes” rule:</strong> stays as written. The three segments match the reference design.</p></div></section>
+<section class="option" id="no" aria-labelledby="hn"><h2 id="hn">Option No: leave it out of Money out</h2>
+<div class="panel card"></div>
+<div class="panel effect"><p><strong>What changes from today:</strong> Money out drops by A$3,072 to A$61,641, and Left after spending rises by the same amount.</p>
+<p><strong>“No calculation changes” rule:</strong> must change. The design also differs from the reference, which has a Needs review segment.</p></div></section>
+</div>
+<p class="notes">Left after spending is Money in minus Money out, worked out separately for each option. Money in is the same in both options; October includes a A$420 uncategorised deposit, as it would today. Summary amounts are rounded to the dollar. Loading, empty and part-month states are not shown.</p>
+</main>
+<script>
+// Made-up data: [month, essential, nonEssential, needsReview, moneyIn]
+const DATA=[['Jan',4613.34,677.13,320.89,6826.46],['Feb',3619.11,521,170.33,6818.41],['Mar',4381.7,628.62,329.06,6837.87],['Apr',3527.91,3317.62,204.67,6819.79],['May',3548.84,459.92,205.09,6826.07],['Jun',3535.17,2495.85,158.15,6833.69],['Jul',3428.13,531.32,285.98,8462.54],['Aug',3752.07,470.23,270.13,6833.76],['Sep',3561.22,2479.87,244.17,9324.69],['Oct',3521.85,797.56,293.56,7254.68],['Nov',3615.7,1317.33,449.78,6836.29],['Dec',3602.21,3237.1,140.2,6827.74]]
+ .map(([m,ess,non,rev,inn])=>({m,y:2026,ess,non,rev,inn}));
+const MAX=10000,STEP=2000,cents=n=>Math.round(n*100)/100;
+const exact=n=>(n<0?'-':'')+'A$'+Math.abs(n).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const whole=n=>'A$'+Math.round(n).toLocaleString('en-AU');
+const sum=k=>cents(DATA.reduce((s,d)=>s+d[k],0));
+const NAMES={ess:'Essential',non:'Non-essential',rev:'Needs review',inn:'Money in'};
+const swatch=k=>k==='inn'
+ ?'<svg width="26" height="12" aria-hidden="true"><path d="M0 6H26" stroke="#17402c" stroke-width="2.5"/><circle cx="13" cy="6" r="4" fill="#fff" stroke="#17402c" stroke-width="2"/></svg>'
+ :`<svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="3" fill="url(#p-${k})"/></svg>`;
+
+function setup(id,include){
+ const card=document.querySelector(`#${id} .card`),keys=include?['ess','non','rev']:['ess','non'];
+ const out=d=>cents(keys.reduce((s,k)=>s+d[k],0)),left=d=>cents(d.inn-out(d));
+ const T={ess:sum('ess'),non:sum('non'),rev:sum('rev'),inn:sum('inn')};
+ let mode='both',active=-1,roving=0;
+ card.innerHTML=`<div class="head"><div><h3>Money in &amp; out</h3><p>Your income and spending, month by month.</p></div>
+ <div class="segment" role="group" aria-label="Chart mode"><button data-m="both">In + out</button><button data-m="in">Money in</button><button data-m="out">Money out</button></div></div>
+ <div class="body"><div class="pills"></div><div class="legend"></div><div class="plot"><svg role="group"></svg><div class="tip" hidden></div></div>
+ <p class="hint">Hover or tap a month for exact amounts. On a keyboard, tab to the chart and use the arrow keys.</p>
+ <details><summary>Show the numbers as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="Monthly amounts"></div></details></div>`;
+ const $=s=>card.querySelector(s),plot=$('.plot'),svg=$('svg[role=group]'),tip=$('.tip');
+ const showIn=()=>mode!=='out',showOut=()=>mode!=='in';
+ // Rows for one month (or the total): [label, value, class, swatch key]
+ const rows=d=>[...(showOut()?[...keys.map(k=>[NAMES[k],d[k],'',k]),['Total Money out',out(d),'t']]:[]),
+  ...(showIn()?[['Money in',d.inn,'','inn']]:[]),...(mode==='both'?[['Left after spending',left(d),'']]:[]),
+  ...(showOut()&&!include?[['Needs review, not included in Money out',d.rev,'x']]:[])];
+ function draw(){
+  card.querySelectorAll('.segment button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  $('.pills').innerHTML=(showIn()?`<span class="pill in">Money in <strong>${whole(T.inn)}</strong></span>`:'')
+   +(showOut()?`<span class="pill out">Money out <strong>${whole(out(T))}</strong></span>`:'')
+   +(mode==='both'?`<span class="pill left">Left after spending <strong>${whole(left(T))}</strong></span>`:'')
+   +(showOut()?(include?`<span class="pill rev">Needs review, included in Money out <strong>${whole(T.rev)}</strong></span>`
+     :`<span class="pill apart">Needs review, not included in Money out <strong>${whole(T.rev)}</strong></span>`):'')
+   +'<span class="pill">Range <strong>Jan 2026 – Dec 2026</strong></span>';
+  $('.legend').innerHTML=[...(showOut()?keys:[]),...(showIn()?['inn']:[])].map(k=>`<span>${swatch(k)}${NAMES[k]}</span>`).join('');
+  const W=plot.clientWidth,H=plot.clientHeight,L=38,B=36,Tp=8,w=(W-L)/DATA.length,h=H-B-Tp,narrow=w<32;
+  const y=v=>Tp+h-v/MAX*h,cx=i=>L+w*(i+.5),bw=Math.min(30,w*.58);
+  let s='';
+  for(let v=0;v<=MAX;v+=STEP)s+=`<path d="M${L} ${y(v)}H${W}" stroke="${v?'#e6ebe8':'#aab5ae'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">$${v/1000}${v?'K':''}</text>`;
+  let hits='',marks='';
+  DATA.forEach((d,i)=>{
+   if(showOut()){let base=0;keys.forEach((k,j)=>{const top=j===keys.length-1,y0=y(base),y1=y(base+=d[k])+(top?0:1.5),x=cx(i)-bw/2,r=top?Math.min(4,y0-y1):0;
+     marks+=`<path fill="url(#p-${k})" d="M${x} ${y0}V${y1+r}q0 ${-r} ${r} ${-r}H${x+bw-r}q${r} 0 ${r} ${r}V${y0}Z"/>`})}
+   hits+=`<g class="m" data-i="${i}" role="img" tabindex="${i===roving?0:-1}" aria-label="${d.m} ${d.y}. ${rows(d).map(r=>r[0]+' '+exact(r[1])).join('. ')}"><rect class="hit" x="${L+w*i}" y="${Tp}" width="${w}" height="${H-Tp}" rx="4"/></g>`;
+   s+=`<text x="${cx(i)}" y="${H-B+16}" text-anchor="middle" style="font-size:${narrow?10:11}px">${d.m}</text><text x="${cx(i)}" y="${H-B+29}" text-anchor="middle" style="font-size:${narrow?10:11}px">${narrow?'’'+String(d.y).slice(2):d.y}</text>`});
+  if(showIn()){const pts=DATA.map((d,i)=>`${cx(i)} ${y(d.inn)}`);
+   marks+=`<path d="M${pts.join('L')}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".75"/><path d="M${pts.join('L')}" fill="none" stroke="#17402c" stroke-width="2.5" stroke-linejoin="round"/>`
+   +DATA.map((d,i)=>`<circle cx="${cx(i)}" cy="${y(d.inn)}" r="4.5" fill="#fff" stroke="#17402c" stroke-width="2.2"/>`).join('')}
+  svg.setAttribute('aria-label','Monthly chart, '+{both:'spending columns and Money in line',in:'Money in line',out:'spending columns'}[mode]);
+  svg.innerHTML=s+`<g pointer-events="none">${marks}</g>`+hits;
+  const head=rows(DATA[0]).map(r=>`<th scope="col">${r[0]}</th>`).join(''),line=d=>rows(d).map(r=>`<td>${exact(r[1])}</td>`).join('');
+  $('.scroll').innerHTML=`<table><thead><tr><th scope="col">Month</th>${head}</tr></thead><tbody>${DATA.map(d=>`<tr><td>${d.m} ${d.y}</td>${line(d)}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td>${line(T)}</tr></tfoot></table>`;
+  if(active>=0)show(active);
+ }
+ function show(i){active=i;const d=DATA[i];
+  svg.querySelectorAll('.m').forEach((g,j)=>g.classList.toggle('on',j===i));
+  tip.innerHTML=`<b>${d.m} ${d.y}</b>`+rows(d).map(([n,v,c])=>`<div class="${c}"><span>${n}</span><span>${exact(v)}</span></div>`).join('');
+  tip.hidden=false;
+  const W=plot.clientWidth,w=(W-38)/DATA.length,x=38+w*i,tw=tip.offsetWidth;
+  // Sit beside the month, on whichever side has room; on narrow screens, above the plot.
+  const beside=x+w+6+tw<=W?x+w+6:x-6-tw>=0?x-6-tw:null;
+  tip.style.left=(beside??Math.max(0,Math.min(W-tw,x+w/2-tw/2)))+'px';
+  tip.style.top=(beside===null?-tip.offsetHeight-4:8)+'px';
+ }
+ function hide(){active=-1;tip.hidden=true;svg.querySelectorAll('.on').forEach(g=>g.classList.remove('on'))}
+ const at=e=>{const g=e.target.closest?.('.m');return g?+g.dataset.i:-1};
+ svg.addEventListener('pointerover',e=>{const i=at(e);if(i>=0)show(i)});
+ svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
+ svg.addEventListener('click',e=>{const i=at(e);if(i>=0)show(i)});
+ svg.addEventListener('focusin',e=>{const i=at(e);if(i>=0){roving=i;svg.querySelectorAll('.m').forEach((g,j)=>g.setAttribute('tabindex',j===i?0:-1));show(i)}});
+ svg.addEventListener('focusout',hide);
+ svg.addEventListener('keydown',e=>{const n={ArrowRight:roving+1,ArrowLeft:roving-1,Home:0,End:DATA.length-1}[e.key];
+  if(e.key==='Escape')hide();else if(n!==undefined){e.preventDefault();svg.querySelectorAll('.m')[Math.max(0,Math.min(DATA.length-1,n))].focus()}});
+ document.addEventListener('pointerdown',e=>{if(!plot.contains(e.target))hide()});
+ $('.segment').addEventListener('click',e=>{if(e.target.dataset.m){mode=e.target.dataset.m;hide();draw()}});
+ let last=0;new ResizeObserver(()=>{if(plot.clientWidth!==last){last=plot.clientWidth;draw()}}).observe(plot);
+ draw();
+}
+setup('yes',true);setup('no',false);
+</script>
+</body>
+</html>
